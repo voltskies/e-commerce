@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi: Native Mobile App Development - digiCerdas</title>
+
+    <link rel="icon" type="image/png" href="dC_logo.png" /> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css" /> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .materi-header {
+            padding-top: 100px;
+            background-color: #fff;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .sidebar-materi {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 80px;
+        }
+        .list-group-item.active {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        /* Custom Quiz Styling */
+        #quiz h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .quiz-option:hover {
+            background: #e2e6ea;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="index.html#home">
+                    <img src="dC_logo.png" alt="digiCerdas" style="width:40px;" class="rounded-circle me-2"> digiCerdas
+                </a>
+                <a href="index.html#my-learning" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Kembali</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="bg-light min-vh-100">
+        <div class="container materi-content">
+            <div class="row">
+                <div class="col-lg-8 mb-4" style="padding-top: 90px;">
+                    <div class="video-container mb-4 shadow">
+                        <iframe src="https://www.youtube.com/embed/fis26HvvDII" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <h2 class="fw-bold">1. Pengenalan Ekosistem Android & Kotlin</h2>
+                        <p class="text-muted">Instruktur: <b>Joko Susilo</b></p>
+                        <hr>
+                        <h4>Tentang Materi</h4>
+                        <p>Selamat datang di kursus Android Development! Di bab pertama ini, kita akan membahas mengapa Android menjadi platform yang dominan, cara instalasi Android Studio, serta perkenalan dasar bahasa pemrograman Kotlin.</p>
+                        
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Pastikan komputer Anda memiliki RAM minimal 8GB agar proses running emulator berjalan lancar.
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm p-4" id="quiz-interaktif">
+                        <h4 class="fw-bold mb-3"><i class="bi bi-pencil-square text-primary"></i> Quiz Cepat: Dasar Android</h4>
+                        <hr>
+                        <div id="quiz">
+                            </div>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <button id="nextBtn" class="btn btn-primary" onclick="next()">Pertanyaan Selanjutnya</button>
+                            <h5 id="hasil-quiz" class="fw-bold text-success mb-0"></h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" style="padding-top: 90px;">
+                    <div class="sidebar-materi p-3">
+                        <h5 class="fw-bold mb-3">Kurikulum Kursus</h5>
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action active d-flex justify-content-between align-items-center">
+                                <div>1. Pengenalan Android & Kotlin</div>
+                                <i class="bi bi-play-circle-fill"></i>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center text-muted">
+                                <div>2. Arsitektur Folder & Gradle</div>
+                                <i class="bi bi-lock-fill"></i>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center text-muted">
+                                <div>3. UI Design dengan XML/Compose</div>
+                                <i class="bi bi-lock-fill"></i>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center text-muted">
+                                <div>4. Activity & Intent</div>
+                                <i class="bi bi-lock-fill"></i>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center text-muted">
+                                <div>5. API Integration dengan Retrofit</div>
+                                <i class="bi bi-lock-fill"></i>
+                            </a>
+                        </div>
+                        <button class="btn btn-outline-primary w-100 mt-4" onclick="alert('Selesaikan kuis terlebih dahulu!')">Selesaikan & Lanjut</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer" class="mt-5">
+        <div class="container text-center py-4">
+            <p>&copy; 2025 digiCerdas. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let soal = [
+            {tanya:"Bahasa utama yang direkomendasikan Google untuk Android adalah?", opsi:["Java","Kotlin","Swift","Python"], jawaban:1},
+            {tanya:"Software (IDE) resmi untuk membuat aplikasi Android adalah?", opsi:["VS Code","Eclipse","Android Studio","Sublime"], jawaban:2},
+            {tanya:"Komponen Android yang mengatur tampilan satu layar disebut?", opsi:["Activity","Service","Intent","Provider"], jawaban:0},
+            {tanya:"Sistem build yang digunakan di Android Studio adalah?", opsi:["NPM","Maven","Gradle","PIP"], jawaban:2},
+            {tanya:"File konfigurasi utama aplikasi Android adalah?", opsi:["index.html","AndroidManifest.xml","style.css","settings.json"], jawaban:1}
+        ];
+
+        let index = 0, skor = 0;
+
+        function tampilSoal() {
+            let q = soal[index];
+            let div = document.getElementById("quiz");
+            div.innerHTML = "<h3>" + (index + 1) + ". " + q.tanya + "</h3>";
+            
+            q.opsi.forEach((o, i) => {
+                div.innerHTML += `
+                    <div class="quiz-option">
+                        <input type='radio' name='opsi' id='opt${i}' value='${i}'> 
+                        <label for='opt${i}' style='cursor:pointer; width:90%'>${o}</label>
+                    </div>`;
+            });
+        }
+
+        function next() {
+            let pilih = document.querySelector("input[name='opsi']:checked");
+            
+            if (!pilih) {
+                alert("Silakan pilih jawaban terlebih dahulu!");
+                return;
+            }
+
+            if (parseInt(pilih.value) === soal[index].jawaban) {
+                skor++;
+            }
+
+            index++;
+
+            if (index < soal.length) {
+                tampilSoal();
+            } else {
+                document.getElementById("quiz").innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                        <p class='mt-3'>Yeayy, quiz selesai! 🎉</p>
+                    </div>`;
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("hasil-quiz").innerText = "Skor Akhir: " + skor + "/" + soal.length;
+            }
+        }
+
+        // Jalankan kuis pertama kali saat halaman dimuat
+        window.onload = tampilSoal;
+    </script>
+</body>
+</html>
